@@ -1,42 +1,448 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-type="service">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Bientôt en ligne</title>
-  <style>
-    :root { color-scheme: dark; }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      font-family: -apple-system, system-ui, sans-serif;
-      background: #0b0d12;
-      color: #e8eaf0;
-      text-align: center;
-      padding: 24px;
-    }
-    .dot {
-      width: 10px; height: 10px; border-radius: 50%;
-      background: #4ade80; margin: 0 auto 28px;
-      box-shadow: 0 0 0 0 rgba(74,222,128,.6);
-      animation: pulse 2s infinite;
-    }
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(74,222,128,.5); }
-      70% { box-shadow: 0 0 0 16px rgba(74,222,128,0); }
-      100% { box-shadow: 0 0 0 0 rgba(74,222,128,0); }
-    }
-    h1 { font-size: clamp(28px, 6vw, 52px); font-weight: 600; letter-spacing: -0.02em; }
-    p { margin-top: 14px; color: #9aa0ae; font-size: clamp(15px, 2.5vw, 18px); }
-  </style>
+  <meta name="page-type" content="service" />
+  <meta name="site-kind" content="other" />
+
+  <title>Sunny Studio — Création de contenu & Community Management · Côte d'Azur</title>
+  <meta name="description" content="Sunny Studio crée vos photos, vidéos et publications, et gère vos réseaux sociaux sur la Côte d'Azur. On crée, on publie, on vous ramène des clients." />
+  <meta name="theme-color" content="#ffffff" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Sunny Studio — Création de contenu & Community Management" />
+  <meta property="og:description" content="Vous n'avez pas signé pour être influenceur. Nous créons et publions vos contenus, et vous ramenons des clients. Côte d'Azur." />
+  <meta property="og:url" content="https://chanetzemilie-bit.github.io/" />
+  <meta property="og:image" content="https://chanetzemilie-bit.github.io/assets/images/share.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Favicon soleil -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%80%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css?v=2" />
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <main>
-    <div class="dot"></div>
-    <h1>Mon site arrive bientôt</h1>
-    <p>Cette page confirme que la publication fonctionne. ✨</p>
+  <a class="skip" href="#main">Aller au contenu</a>
+
+  <!-- ===================== NAV ===================== -->
+  <header class="nav" id="nav" data-nav>
+    <div class="nav__wrap wrap">
+      <a class="brand" href="#top" aria-label="Sunny Studio, accueil">
+        <span class="brand__mark" aria-hidden="true">☀</span>
+        <span class="brand__name">SUNNY<span class="brand__thin">STUDIO</span></span>
+      </a>
+
+      <nav class="nav__links" aria-label="Navigation principale">
+        <a href="#services">Services</a>
+        <a href="#offres">Offres</a>
+        <a href="#references">Références</a>
+        <a href="#avis">Avis</a>
+        <a href="#apropos">À propos</a>
+      </nav>
+
+      <a class="btn btn--solid nav__cta" href="#contact">Devis gratuit</a>
+
+      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Menu plein écran (mobile) -->
+  <div class="menu" id="menu" hidden>
+    <nav class="menu__links" aria-label="Menu mobile">
+      <a href="#services">Services</a>
+      <a href="#offres">Offres</a>
+      <a href="#references">Références</a>
+      <a href="#avis">Avis</a>
+      <a href="#apropos">À propos</a>
+      <a href="#contact" class="menu__cta">Devis gratuit</a>
+    </nav>
+  </div>
+
+  <main id="main">
+    <span id="top"></span>
+
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" data-enter aria-labelledby="hero-title">
+      <div class="hero__wrap wrap">
+        <div class="hero__copy">
+          <p class="eyebrow" data-enter-item>Création de contenu &amp; Community Management — Côte d'Azur</p>
+          <h1 id="hero-title" data-enter-item>
+            Vous n'avez pas signé pour être <span class="u-accent">influenceur</span>.
+          </h1>
+          <p class="hero__lead" data-enter-item>
+            Votre métier, c'est votre entreprise. Le nôtre, c'est votre communication.
+            On crée, on publie, on vous ramène des clients.
+          </p>
+          <div class="hero__actions" data-enter-item>
+            <a class="btn btn--solid" href="#offres">Découvrir nos offres</a>
+            <a class="btn btn--ghost" href="#contact">Me contacter</a>
+          </div>
+        </div>
+
+        <!-- Vue éclatée du matériel (placeholders SVG — à remplacer par les vrais PNG détourés) -->
+        <div class="hero__stage" aria-hidden="true">
+          <figure class="gear gear--camera" data-parallax="0.14" data-enter-item>
+            <svg viewBox="0 0 220 160" role="img" aria-label="Boîtier Sony A6700">
+              <rect x="14" y="44" width="192" height="98" rx="16" fill="#1b1c20"/>
+              <rect x="150" y="26" width="46" height="26" rx="6" fill="#26272c"/>
+              <circle cx="104" cy="94" r="40" fill="#0f1013"/>
+              <circle cx="104" cy="94" r="30" fill="#2a2b31"/>
+              <circle cx="104" cy="94" r="18" fill="#0a0a0c"/>
+              <circle cx="96" cy="86" r="6" fill="#3a3b42"/>
+              <rect x="26" y="56" width="26" height="18" rx="4" fill="#2a2b31"/>
+              <circle cx="188" cy="60" r="6" fill="var(--accent)"/>
+            </svg>
+            <figcaption>Sony A6700</figcaption>
+          </figure>
+
+          <figure class="gear gear--lens" data-parallax="-0.20" data-enter-item>
+            <svg viewBox="0 0 180 120" role="img" aria-label="Objectif Sigma 18-50mm">
+              <rect x="20" y="30" width="140" height="60" rx="12" fill="#1b1c20"/>
+              <rect x="20" y="30" width="18" height="60" rx="6" fill="#2a2b31"/>
+              <rect x="64" y="30" width="6" height="60" fill="#34353c"/>
+              <rect x="96" y="30" width="6" height="60" fill="#34353c"/>
+              <circle cx="150" cy="60" r="30" fill="#0f1013"/>
+              <circle cx="150" cy="60" r="20" fill="#2a2b31"/>
+              <circle cx="150" cy="60" r="11" fill="#0a0a0c"/>
+              <circle cx="144" cy="54" r="4" fill="#45464e"/>
+            </svg>
+            <figcaption>Sigma 18-50 f/2.8</figcaption>
+          </figure>
+
+          <figure class="gear gear--flash" data-parallax="0.26" data-enter-item>
+            <svg viewBox="0 0 110 150" role="img" aria-label="Flash Godox TT350S">
+              <rect x="28" y="8" width="54" height="52" rx="8" fill="#26272c"/>
+              <rect x="34" y="14" width="42" height="34" rx="4" fill="#f3f4f2"/>
+              <rect x="22" y="60" width="66" height="70" rx="10" fill="#1b1c20"/>
+              <circle cx="55" cy="92" r="9" fill="var(--accent)"/>
+              <rect x="44" y="130" width="22" height="14" rx="3" fill="#2a2b31"/>
+            </svg>
+            <figcaption>Godox TT350S</figcaption>
+          </figure>
+
+          <figure class="gear gear--mic" data-parallax="-0.30" data-enter-item>
+            <svg viewBox="0 0 120 120" role="img" aria-label="Micro sans fil DJI">
+              <rect x="30" y="20" width="60" height="80" rx="14" fill="#1b1c20"/>
+              <circle cx="60" cy="48" r="16" fill="#2a2b31"/>
+              <circle cx="60" cy="48" r="8" fill="#0a0a0c"/>
+              <rect x="44" y="76" width="32" height="8" rx="4" fill="var(--accent)"/>
+              <rect x="52" y="90" width="16" height="6" rx="3" fill="#34353c"/>
+            </svg>
+            <figcaption>Micros DJI</figcaption>
+          </figure>
+
+          <div class="hero__halo"></div>
+        </div>
+      </div>
+      <div class="hero__scroll" aria-hidden="true"><span></span>Faites défiler</div>
+    </section>
+
+    <!-- ===================== SERVICES ===================== -->
+    <section class="section" id="services" data-reveal aria-labelledby="services-title">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="kicker">Ce qu'on fait</p>
+          <h2 id="services-title">Tout votre contenu, géré de bout en bout.</h2>
+          <p class="section__lead">De l'idée à la publication, nous couvrons chaque étape pour que vos réseaux travaillent pour vous.</p>
+        </header>
+
+        <div class="grid grid--services">
+          <article class="card svc">
+            <div class="svc__icon" aria-hidden="true">🎬</div>
+            <h3>Création de contenu</h3>
+            <ul>
+              <li>Vidéos courtes (Reels, TikTok, Stories)</li>
+              <li>Scénarisation, tournage et montage</li>
+              <li>Contenus pensés pour l'engagement et la visibilité</li>
+            </ul>
+          </article>
+
+          <article class="card svc">
+            <div class="svc__icon" aria-hidden="true">💬</div>
+            <h3>Gestion de communauté</h3>
+            <ul>
+              <li>Planning éditorial et programmation</li>
+              <li>Rédaction des légendes et hashtags</li>
+              <li>Réponses aux commentaires et messages</li>
+              <li>Suivi des performances et ajustements</li>
+            </ul>
+          </article>
+
+          <article class="card svc">
+            <div class="svc__icon" aria-hidden="true">🖼️</div>
+            <h3>Création de publications</h3>
+            <ul>
+              <li>Posts graphiques Instagram, Facebook, LinkedIn</li>
+              <li>Templates et déclinaisons visuelles</li>
+            </ul>
+          </article>
+
+          <article class="card svc">
+            <div class="svc__icon" aria-hidden="true">🎨</div>
+            <h3>Branding &amp; identité visuelle</h3>
+            <ul>
+              <li>Création de logo et charte graphique</li>
+              <li>Direction artistique pour les réseaux</li>
+            </ul>
+          </article>
+
+          <article class="card svc">
+            <div class="svc__icon" aria-hidden="true">📸</div>
+            <h3>Photographie &amp; visuels</h3>
+            <ul>
+              <li>Shooting photo professionnel</li>
+              <li>Retouche Lightroom</li>
+              <li>Banque de contenus visuels</li>
+            </ul>
+          </article>
+
+          <article class="card svc">
+            <div class="svc__icon" aria-hidden="true">🎞️</div>
+            <h3>Vidéos &amp; supports multimédias</h3>
+            <ul>
+              <li>Montage vidéo (Premiere Pro, CapCut)</li>
+              <li>Motion design léger</li>
+              <li>Formats adaptés à chaque plateforme</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== OFFRES ===================== -->
+    <section class="section section--tint" id="offres" data-reveal aria-labelledby="offres-title">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="kicker">Offres</p>
+          <h2 id="offres-title">Des formules claires, sans surprise.</h2>
+          <p class="section__lead">Un shooting ponctuel ou un accompagnement complet de vos réseaux, à vous de choisir.</p>
+        </header>
+
+        <div class="grid grid--pricing">
+          <article class="card price">
+            <h3 class="price__name">Shooting One Shot</h3>
+            <p class="price__amount">250 €</p>
+            <p class="price__note">Prestation ponctuelle</p>
+            <ul class="price__list">
+              <li>1 shooting photo (2h)</li>
+              <li>10 photos retouchées</li>
+              <li>1 Reel promotionnel</li>
+              <li>Livrés sous 5 jours ouvrés</li>
+            </ul>
+            <a class="btn btn--ghost price__cta" href="#contact">Demander un devis</a>
+          </article>
+
+          <article class="card price price--featured">
+            <span class="price__badge">Le plus choisi</span>
+            <h3 class="price__name">Contenu Mensuel</h3>
+            <p class="price__amount">490 €<span class="price__per">/mois</span></p>
+            <p class="price__note">Engagement 3 mois</p>
+            <ul class="price__list">
+              <li>1 shooting mensuel (2h)</li>
+              <li>10 photos retouchées</li>
+              <li>2 Reels</li>
+              <li>4 publications graphiques</li>
+            </ul>
+            <a class="btn btn--solid price__cta" href="#contact">Demander un devis</a>
+          </article>
+
+          <article class="card price">
+            <h3 class="price__name">Clé en Main</h3>
+            <p class="price__amount">690 €<span class="price__per">/mois</span></p>
+            <p class="price__note">Gestion complète — Engagement 3 mois</p>
+            <ul class="price__list">
+              <li>1 shooting mensuel (2h+)</li>
+              <li>Photos et vidéos</li>
+              <li>3 publications par semaine</li>
+              <li>2 Reels par mois</li>
+              <li>3 stories par semaine</li>
+              <li>Planning éditorial complet</li>
+              <li>Rédaction des légendes</li>
+              <li>Gestion commentaires &amp; messages</li>
+              <li>Suivi et ajustements mensuels</li>
+            </ul>
+            <a class="btn btn--ghost price__cta" href="#contact">Demander un devis</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== RÉFÉRENCES ===================== -->
+    <section class="section" id="references" data-reveal aria-labelledby="references-title">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="kicker">Références</p>
+          <h2 id="references-title">Ils nous ont fait confiance.</h2>
+          <p class="section__lead">Quelques clients accompagnés sur la Côte d'Azur et au-delà.</p>
+        </header>
+
+        <div class="grid grid--refs">
+          <article class="card ref">
+            <div class="ref__logo" aria-hidden="true">OS</div>
+            <h3>Os'car Studio</h3>
+            <p>Community management complet, shooting photo automobile, Reels et identité visuelle.</p>
+          </article>
+          <article class="card ref">
+            <div class="ref__logo" aria-hidden="true">TR</div>
+            <h3>Trinco</h3>
+            <p>Création de Reels — 303 likes, 336K vues, 136 partages.</p>
+          </article>
+          <article class="card ref">
+            <div class="ref__logo" aria-hidden="true">TC</div>
+            <h3>Théâtre du Cros</h3>
+            <p>Reel publicitaire — 160 likes, 12,2K vues.</p>
+          </article>
+          <article class="card ref">
+            <div class="ref__logo" aria-hidden="true">TR</div>
+            <h3>Tennis Coach Riviera</h3>
+            <p>Création de Reels sport, tournage et montage.</p>
+          </article>
+          <article class="card ref">
+            <div class="ref__logo" aria-hidden="true">CV</div>
+            <h3>Restaurant &amp; cave à vin</h3>
+            <p>Photos culinaires, affiches d'événements live et identité visuelle.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== AVIS ===================== -->
+    <section class="section section--tint" id="avis" data-reveal aria-labelledby="avis-title">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="kicker">★★★★★ · Avis Google 5/5</p>
+          <h2 id="avis-title">Ce que disent nos clients.</h2>
+        </header>
+
+        <div class="grid grid--reviews">
+          <figure class="card review">
+            <div class="review__stars" aria-label="5 étoiles sur 5">★★★★★</div>
+            <blockquote>« Community manager au top ! Ponctuelle, à l'écoute et très professionnelle, elle connaît parfaitement le milieu automobile. Ses photos, ses vidéos et toute la gestion des réseaux sont irréprochables. Je la recommande les yeux fermés, cinq étoiles bien méritées ! »</blockquote>
+            <figcaption>SARL OS'CAR</figcaption>
+          </figure>
+          <figure class="card review">
+            <div class="review__stars" aria-label="5 étoiles sur 5">★★★★★</div>
+            <blockquote>« Émilie est très professionnelle et déborde de bonnes idées. Elle a tout de suite cerné mes demandes et proposé une prestation en totale adéquation. Le résultat final est au-delà de mes attentes. »</blockquote>
+            <figcaption>Quentin Scalabre</figcaption>
+          </figure>
+          <figure class="card review">
+            <div class="review__stars" aria-label="5 étoiles sur 5">★★★★★</div>
+            <blockquote>« Émilie est très douée, réactive et professionnelle. Les photos qu'elle a réalisées pour mon appartement sont tout simplement parfaites. Je la recommande à 100 %. »</blockquote>
+            <figcaption>Robin Quero</figcaption>
+          </figure>
+          <figure class="card review">
+            <div class="review__stars" aria-label="5 étoiles sur 5">★★★★★</div>
+            <blockquote>« Émilie est très créative, elle m'a aidé à faire du contenu pour mes créations. Toujours de bonne humeur et toujours partante pour donner vie à mes projets ! »</blockquote>
+            <figcaption>Allyson Ja</figcaption>
+          </figure>
+          <figure class="card review">
+            <div class="review__stars" aria-label="5 étoiles sur 5">★★★★★</div>
+            <blockquote>« Émilie m'a photographiée sur le court de tennis et le résultat est superbe ! Très professionnelle et agréable, avec des photos naturelles que j'adore. Je recommande vivement ! »</blockquote>
+            <figcaption>Yasmin</figcaption>
+          </figure>
+          <figure class="card review">
+            <div class="review__stars" aria-label="5 étoiles sur 5">★★★★★</div>
+            <blockquote>« J'ai fait appel à Sunny pour des photos et vidéos de présentation de mon activité. Une vraie sensibilité visuelle, elle comprend très vite le besoin client. Ponctuelle, réactive et très agréable. »</blockquote>
+            <figcaption>Lucas Gonzalez</figcaption>
+          </figure>
+          <figure class="card review">
+            <div class="review__stars" aria-label="5 étoiles sur 5">★★★★★</div>
+            <blockquote>« J'ai collaboré avec Émilie pour une session de création de contenu et je suis très satisfait du résultat ainsi que de la facilité de communication. Gentille, souriante et professionnelle. »</blockquote>
+            <figcaption>Massimo Bettini</figcaption>
+          </figure>
+          <figure class="card review">
+            <div class="review__stars" aria-label="5 étoiles sur 5">★★★★★</div>
+            <blockquote>« Elle est venue au studio pour réaliser du contenu et j'ai été ravie du résultat ! Les photos sont très belles et mettent vraiment bien en valeur le studio. Je recommande avec plaisir. »</blockquote>
+            <figcaption>Gibard Eva</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== À PROPOS ===================== -->
+    <section class="section" id="apropos" data-reveal aria-labelledby="apropos-title">
+      <div class="wrap about">
+        <div class="about__media">
+          <!-- Remplacez le bloc ci-dessous par : <img src="assets/images/portrait.jpg" alt="Portrait d'Emilie Chanetz" /> -->
+          <div class="about__portrait" role="img" aria-label="Portrait d'Emilie Chanetz (à ajouter)">
+            <span>EC</span>
+          </div>
+        </div>
+        <div class="about__text">
+          <p class="kicker">À propos</p>
+          <h2 id="apropos-title">Je suis Emilie Chanetz.</h2>
+          <p>
+            Créatrice de contenu spécialisée dans la réalisation de photos, vidéos courtes et couverture d'événements.
+            Designer diplômée de l'École des Arts Décoratifs de Paris (ENSAD), j'ai travaillé dans le design et la direction
+            artistique avant de me consacrer à la création de contenu pour les entrepreneurs et indépendants de la Côte d'Azur.
+          </p>
+          <p>
+            Mon approche : comprendre votre activité, capter ce qui vous rend unique, et créer des contenus professionnels qui
+            attirent vos clients sur les réseaux. Photo, vidéo, graphisme, gestion de vos réseaux — je m'occupe de tout pour
+            que vous puissiez vous concentrer sur votre métier.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section class="section section--contact" id="contact" data-reveal aria-labelledby="contact-title">
+      <div class="wrap contact">
+        <div class="contact__intro">
+          <p class="kicker">Contact</p>
+          <h2 id="contact-title">Discutons de votre projet.</h2>
+          <p class="section__lead">Un message, un café, et on construit votre présence sur les réseaux.</p>
+
+          <ul class="contact__list">
+            <li><span aria-hidden="true">✉️</span> <a href="mailto:emilie.chanetz@outlook.fr">emilie.chanetz@outlook.fr</a></li>
+            <li><span aria-hidden="true">📞</span> <a href="tel:+33630651779">06 30 65 17 79</a></li>
+            <li><span aria-hidden="true">📍</span> Cagnes-sur-Mer, Côte d'Azur</li>
+            <li><span aria-hidden="true">📷</span> <a href="https://instagram.com/sunny_creative_studio" target="_blank" rel="noopener">@sunny_creative_studio</a></li>
+          </ul>
+        </div>
+
+        <form class="contact__form" id="contact-form" novalidate>
+          <div class="field">
+            <label for="f-name">Nom</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="f-msg">Votre projet</label>
+            <textarea id="f-msg" name="message" rows="4" required></textarea>
+          </div>
+          <button type="submit" class="btn btn--solid">Envoyer le message</button>
+          <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
   </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="wrap footer__wrap">
+      <div class="footer__brand">
+        <span class="brand__mark" aria-hidden="true">☀</span>
+        <span class="brand__name">SUNNY<span class="brand__thin">STUDIO</span></span>
+      </div>
+      <p class="footer__line">Création de contenu &amp; Community Management · Cagnes-sur-Mer, Côte d'Azur</p>
+      <p class="footer__copy">© <span id="year"></span> Sunny Studio — Emilie Chanetz</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
 </body>
 </html>

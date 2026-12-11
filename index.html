@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bientôt en ligne</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: -apple-system, system-ui, sans-serif;
+      background: #0b0d12;
+      color: #e8eaf0;
+      text-align: center;
+      padding: 24px;
+    }
+    .dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: #4ade80; margin: 0 auto 28px;
+      box-shadow: 0 0 0 0 rgba(74,222,128,.6);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(74,222,128,.5); }
+      70% { box-shadow: 0 0 0 16px rgba(74,222,128,0); }
+      100% { box-shadow: 0 0 0 0 rgba(74,222,128,0); }
+    }
+    h1 { font-size: clamp(28px, 6vw, 52px); font-weight: 600; letter-spacing: -0.02em; }
+    p { margin-top: 14px; color: #9aa0ae; font-size: clamp(15px, 2.5vw, 18px); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="dot"></div>
+    <h1>Mon site arrive bientôt</h1>
+    <p>Cette page confirme que la publication fonctionne. ✨</p>
+  </main>
+</body>
+</html>

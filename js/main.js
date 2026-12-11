@@ -77,23 +77,88 @@
     update();
   }
 
-  /* ---------- Formulaire de contact (mailto, hébergement statique) ---------- */
-  const form = document.getElementById("contact-form");
-  const status = document.getElementById("form-status");
-  if (form) {
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = form.name.value.trim();
-      const email = form.email.value.trim();
-      const message = form.message.value.trim();
-      if (!name || !email || !message) {
-        if (status) status.textContent = "Merci de remplir tous les champs.";
-        return;
-      }
-      const subject = encodeURIComponent(`Demande de devis — ${name}`);
-      const body = encodeURIComponent(`Nom : ${name}\nEmail : ${email}\n\n${message}`);
-      window.location.href = `mailto:emilie.chanetz@outlook.fr?subject=${subject}&body=${body}`;
-      if (status) status.textContent = "Votre messagerie s'ouvre pour envoyer le message…";
+  /* ---------- Quiz interactif « ce qu'il vous faut » ---------- */
+  const quiz = document.getElementById("quiz");
+  if (quiz) {
+    const steps = Array.from(quiz.querySelectorAll(".quiz__step"));
+    const progress = document.getElementById("quiz-progress");
+    const answers = {};
+    let reco = "mensuel";
+    let current = 0;
+
+    const RECOS = {
+      oneshot: { name: "Shooting One Shot — 250 €", note: "Parfait pour un premier coup d'éclat : on capte, vous brillez." },
+      mensuel: { name: "Contenu Mensuel — 490 €/mois", note: "Le bon rythme pour exister sur les réseaux sans y penser." },
+      clemain: { name: "Clé en Main — 690 €/mois", note: "Vous vous concentrez sur votre métier, on s'occupe de tout le reste." },
+    };
+
+    const show = (i) => {
+      steps.forEach((s, idx) => {
+        s.hidden = idx !== i;
+        s.classList.toggle("is-active", idx === i);
+      });
+      current = i;
+      if (progress) progress.style.width = Math.round(((i + 1) / steps.length) * 100) + "%";
+      const focusTarget = steps[i].querySelector(".quiz__opt, input, .quiz__q, legend");
+      if (focusTarget && i > 0) { try { focusTarget.focus({ preventScroll: true }); } catch (e) {} }
+      if (i === steps.length - 1) fillResult();
+    };
+
+    const fillResult = () => {
+      const r = RECOS[reco] || RECOS.mensuel;
+      const resEl = document.getElementById("quiz-result");
+      const noteEl = document.getElementById("quiz-note");
+      if (resEl) resEl.textContent = r.name;
+      if (noteEl) noteEl.textContent = r.note;
+    };
+
+    quiz.querySelectorAll(".quiz__opt").forEach((opt) => {
+      opt.addEventListener("click", () => {
+        const step = opt.closest(".quiz__step");
+        const key = step.getAttribute("data-key");
+        if (key) answers[key] = opt.getAttribute("data-value");
+        if (opt.hasAttribute("data-reco")) reco = opt.getAttribute("data-reco");
+        if (current < steps.length - 1) show(current + 1);
+      });
     });
+
+    quiz.querySelectorAll("[data-back]").forEach((b) =>
+      b.addEventListener("click", () => show(Math.max(0, current - 1)))
+    );
+    quiz.querySelectorAll("[data-restart]").forEach((b) =>
+      b.addEventListener("click", () => { Object.keys(answers).forEach((k) => delete answers[k]); reco = "mensuel"; show(0); })
+    );
+
+    const quizForm = document.getElementById("quiz-form");
+    const quizStatus = document.getElementById("quiz-status");
+    if (quizForm) {
+      quizForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = quizForm.elements["name"].value.trim();
+        const contact = quizForm.elements["contact"].value.trim();
+        if (!name || !contact) {
+          if (quizStatus) quizStatus.textContent = "Un prénom et un contact, et c'est parti !";
+          return;
+        }
+        const r = RECOS[reco] || RECOS.mensuel;
+        const lines = [
+          "Demande de devis via le quiz Sunny Studio",
+          "",
+          "Secteur : " + (answers["Secteur"] || "—"),
+          "Objectif : " + (answers["Objectif"] || "—"),
+          "Envie : " + (answers["Envie"] || "—"),
+          "Formule suggérée : " + r.name,
+          "",
+          "Prénom : " + name,
+          "Contact : " + contact,
+        ];
+        const subject = encodeURIComponent("Devis Sunny Studio — " + name);
+        const body = encodeURIComponent(lines.join("\n"));
+        window.location.href = "mailto:emilie.chanetz@outlook.fr?subject=" + subject + "&body=" + body;
+        if (quizStatus) quizStatus.textContent = "Votre messagerie s'ouvre pour envoyer la demande… à très vite ! 🌞";
+      });
+    }
+
+    show(0);
   }
 })();

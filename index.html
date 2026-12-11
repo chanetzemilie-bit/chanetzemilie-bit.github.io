@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=5" />
+  <link rel="stylesheet" href="css/style.css?v=8" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -411,22 +411,71 @@
           </ul>
         </div>
 
-        <form class="contact__form" id="contact-form" novalidate>
-          <div class="field">
-            <label for="f-name">Nom</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required />
-          </div>
-          <div class="field">
-            <label for="f-email">Email</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" required />
-          </div>
-          <div class="field">
-            <label for="f-msg">Votre projet</label>
-            <textarea id="f-msg" name="message" rows="4" required></textarea>
-          </div>
-          <button type="submit" class="btn btn--solid">Envoyer le message</button>
-          <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
-        </form>
+        <div class="quiz" id="quiz">
+          <p class="quiz__lead" id="quiz-lead">Pas sûr de ce qu'il vous faut&nbsp;? En 4 clics, on trouve. 😎</p>
+          <div class="quiz__bar" aria-hidden="true"><span id="quiz-progress" style="width:25%"></span></div>
+
+          <!-- Étape 1 : secteur -->
+          <fieldset class="quiz__step is-active" data-step="1" data-key="Secteur">
+            <legend class="quiz__q">Vous faites quoi, au juste&nbsp;?</legend>
+            <div class="quiz__options">
+              <button type="button" class="quiz__opt" data-value="Restaurant / Café"><span aria-hidden="true">🍽️</span> Restaurant / Café</button>
+              <button type="button" class="quiz__opt" data-value="Commerce / Boutique"><span aria-hidden="true">🛍️</span> Commerce / Boutique</button>
+              <button type="button" class="quiz__opt" data-value="Sport / Coaching"><span aria-hidden="true">💪</span> Sport / Coaching</button>
+              <button type="button" class="quiz__opt" data-value="Immobilier"><span aria-hidden="true">🏡</span> Immobilier</button>
+              <button type="button" class="quiz__opt" data-value="Artisan / Indépendant"><span aria-hidden="true">🔧</span> Artisan / Indépendant</button>
+              <button type="button" class="quiz__opt" data-value="Autre activité"><span aria-hidden="true">✨</span> Autre</button>
+            </div>
+          </fieldset>
+
+          <!-- Étape 2 : objectif -->
+          <fieldset class="quiz__step" data-step="2" data-key="Objectif" hidden>
+            <legend class="quiz__q">Votre objectif n°1&nbsp;?</legend>
+            <div class="quiz__options">
+              <button type="button" class="quiz__opt" data-value="Être (enfin) visible"><span aria-hidden="true">👀</span> Être (enfin) visible</button>
+              <button type="button" class="quiz__opt" data-value="Attirer plus de clients"><span aria-hidden="true">🧲</span> Attirer plus de clients</button>
+              <button type="button" class="quiz__opt" data-value="Déléguer mes réseaux"><span aria-hidden="true">📅</span> Déléguer mes réseaux</button>
+              <button type="button" class="quiz__opt" data-value="Avoir du vrai contenu pro"><span aria-hidden="true">🎬</span> Avoir du contenu pro</button>
+            </div>
+            <button type="button" class="quiz__back" data-back>← Retour</button>
+          </fieldset>
+
+          <!-- Étape 3 : envie -->
+          <fieldset class="quiz__step" data-step="3" data-key="Envie" hidden>
+            <legend class="quiz__q">Ce qui vous ferait le plus plaisir&nbsp;?</legend>
+            <div class="quiz__options">
+              <button type="button" class="quiz__opt" data-value="De belles photos" data-reco="oneshot"><span aria-hidden="true">📸</span> De belles photos</button>
+              <button type="button" class="quiz__opt" data-value="Des Reels qui cartonnent" data-reco="mensuel"><span aria-hidden="true">🎞️</span> Des Reels qui cartonnent</button>
+              <button type="button" class="quiz__opt" data-value="Qu'on gère tout de A à Z" data-reco="clemain"><span aria-hidden="true">🤝</span> Qu'on gère tout, de A à Z</button>
+              <button type="button" class="quiz__opt" data-value="Aucune idée, aidez-moi" data-reco="mensuel"><span aria-hidden="true">🤔</span> Aucune idée, aidez-moi&nbsp;!</button>
+            </div>
+            <button type="button" class="quiz__back" data-back>← Retour</button>
+          </fieldset>
+
+          <!-- Étape 4 : résultat + contact -->
+          <fieldset class="quiz__step quiz__result-step" data-step="4" hidden>
+            <legend class="quiz__result-kicker">Votre formule idéale ✨</legend>
+            <p class="quiz__result" id="quiz-result" aria-live="polite">—</p>
+            <p class="quiz__note" id="quiz-note"></p>
+            <form class="quiz__form" id="quiz-form" novalidate>
+              <div class="field">
+                <label for="q-name">Votre prénom</label>
+                <input id="q-name" name="name" type="text" autocomplete="given-name" required />
+              </div>
+              <div class="field">
+                <label for="q-contact">Email ou téléphone</label>
+                <input id="q-contact" name="contact" type="text" autocomplete="email" required />
+              </div>
+              <button type="submit" class="btn btn--solid">Recevoir mon devis gratuit</button>
+              <p class="form__status" id="quiz-status" role="status" aria-live="polite"></p>
+            </form>
+            <button type="button" class="quiz__back" data-restart>↺ Recommencer</button>
+          </fieldset>
+
+          <noscript>
+            <p style="color:#fff">Écrivez-nous directement&nbsp;: <a href="mailto:emilie.chanetz@outlook.fr" style="color:#e86e53">emilie.chanetz@outlook.fr</a></p>
+          </noscript>
+        </div>
       </div>
     </section>
   </main>
@@ -443,6 +492,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js" defer></script>
+  <script src="js/main.js?v=6" defer></script>
 </body>
 </html>
